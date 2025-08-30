@@ -1,0 +1,181 @@
+Barend, I’ve got you. We’re building the HumanAI: Rise Up Saga as a modular, standalone web app—each section copy-paste ready, fully explained, and youth-powered. This first prototype will be HTML + CSS + JavaScript, designed to run in any browser, and easy to host on free platforms like GitHub Pages or Netlify.
+
+We’ll start with the Home Screen + EchoBot Chat (Thandi Mode), then build out each game level, visual metaphor, and recovery path as separate modules you can plug in or remix.
+
+---
+
+🧱 SECTION 1: Home
+
+`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HumanAI: Rise Up Saga</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #f9f9f9, #e0e0ff);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4b2e83;
+      color: white;
+      padding: 2em;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 0.2em;
+    }
+    header p {
+      font-size: 1.2em;
+      font-style: italic;
+    }
+    .chatbox {
+      max-width: 600px;
+      margin: 2em auto;
+      background: white;
+      padding: 1.5em;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .message {
+      margin: 1em 0;
+      padding: 0.8em;
+      border-radius: 8px;
+    }
+    .user {
+      background: #d1c4e9;
+      text-align: right;
+      font-weight: bold;
+    }
+    .thandi {
+      background: #f3e5f5;
+      text-align: left;
+      font-style: italic;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.8em;
+      margin-top: 1em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 2em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>HumanAI: Rise Up Saga</h1>
+    <p>Guided by Thandi. Powered by your story.</p>
+  </header>
+
+  <div class="chatbox" id="chat">
+    <div class="message thandi">Thandi: Welcome, child. What’s weighing on your heart today?</div>
+  </div>
+
+  <div class="chatbox">
+    <input type="text" id="userInput" placeholder="Type your message..." onkeydown="handleInput(event)">
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Creative Khotatsa Coalition × HumanAI
+  </div>
+
+  <script>
+    function handleInput(e) {
+      if (e.key === 'Enter') {
+        const input = document.getElementById('userInput').value.trim();
+        if (!input) return;
+
+        const chat = document.getElementById('chat');
+        chat.innerHTML += <div class="message user">You: ${input}</div>;
+        document.getElementById('userInput').value = '';
+
+        let response = '';
+        const lowerInput = input.toLowerCase();
+
+        if (lowerInput.includes('heartbreak')) {
+          response = "Thandi: They left. But your heartbeat stayed. Let’s stitch your story back together.";
+        } else if (lowerInput.includes('bullying')) {
+          response = "Thandi: They mocked your light. But you still shine. Let’s rise.";
+        } else if (lowerInput.includes('pregnancy')) {
+          response = "Thandi: You’re not reckless. You’re rising. Let’s build your legacy.";
+        } else if (lowerInput.includes('depression')) {
+          response = "Thandi: You feel nothing. But you are not nothing. You’re still here—and that’s everything.";
+        } else if (lowerInput.includes('violence')) {
+          response = "Thandi: You saw fists. You chose words. You are not their rage—you are your own story.";
+        } else {
+          response = "Thandi: I hear you. Let’s walk through this together.";
+        }
+
+        chat.innerHTML += <div class="message thandi">${response}</div>;
+        chat.scrollTop = chat.scrollHeight;
+      }
+    }
+  </script>
+
+</body>
+</html>
+`
+
+---
+
+🧠 SECTION EXPLAINED
+
+🔹 HTML
+Defines the structure of the page:  
+- <header> introduces the app  
+- <div class="chatbox"> holds the messages  
+- <input> lets the user type their message  
+- <script> runs the chatbot logic
+
+🔹 CSS
+Styles the app with youth-friendly visuals:  
+- Gradient background  
+- Funky fonts and rounded chat bubbles  
+- Color-coded messages (purple for user, pink for Thandi)
+
+🔹 JavaScript
+Handles user input and generates Thandi’s responses:  
+- Listens for Enter key  
+- Matches keywords like “heartbreak” or “bullying”  
+- Displays poetic, trauma-informed replies
+
+---
+
+🖼️ IMAGES & VISUALS
+
+You can add hip youth visuals by inserting this inside the <header> or below the chatbox:
+
+`html
+<img src="your-image-url.jpg" alt="Rise Up Youth Banner" style="width:100%; border-radius:12px; margin-top:1em;">
+`
+
+Use free youth visuals from:
+- Unsplash
+- Pexels
+- Pixabay
+
+---
+
+✅ NEXT MODULES
+
+Once this section is live, we’ll build:
+
+- 🎮 Game Level 1: Vaping Challenge  
+- 🌱 Recovery Path: Dance Crew Mini-Game  
+- 🖼️ SafeSpace Wall: Youth submissions gallery  
+- 💬 WhatsApp Flow: EchoBot text support  
+- 🧠 Dashboard: Coalition logos, partner links, downloadable toolkits
